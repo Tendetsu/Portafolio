@@ -893,6 +893,12 @@ section{padding:clamp(96px,15vh,170px) 0}
 @media(max-width:900px){.id-bar{min-height:128px}.id-info.auto button.on span,.id-info.auto .fin.on{grid-template-rows:0fr}}
 .pc:has(.os) .gh{opacity:.42}.pc.in.sel:has(.os) .gh{opacity:.62}.pc.in:not(.sel):has(.os) .gh{opacity:0}
 .pc:not(.in) .os{opacity:0}.pc.in.sel .os{opacity:.75}
+.mvs+.mvs{margin-top:clamp(130px,12vw,180px)}
+.mvi .vf video,.mvi .fb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.mvc b{max-width:min(420px,42vw);white-space:normal;text-wrap:balance;margin:0 auto}
+.mvi.ad.v .mvd{aspect-ratio:9/16.5}.mvi.ad.h .mvd{aspect-ratio:16.5/9}.mvi.ad.h{width:clamp(300px,34vw,520px)}
+@media(max-width:860px){.mvi.ad.h{width:auto}}
 </style>
 </head>
 <body>
@@ -1254,6 +1260,15 @@ const PROJECTS = [
    desc:"App bancaria para mover de forma organizada y rápida el dinero guardado en el banco: balance, estadísticas, ahorro, depósitos, pagos con QR, facturas y préstamos.",
    spec:[["Plataforma","iOS / Android"],["Pantallas","12"],["Entregables","Logo, UI, flujo de usuario"]],
    imgs:["banraid-1","banraid-2"]},
+  {id:"anuncio-filo", concept:true, cat:"Motion", title:"Anuncio filo.", file:"video-ad-filo", vert:true,
+   desc:"Anuncio de 15 segundos para una app de turnos de barbería. Cuenta el servicio como si fuera un chat: preguntas si hay turno, eliges la hora y listo.",
+   spec:[["Formato","Vertical 9:16"],["Duración","00:15"],["Uso","TikTok · Reels · Shorts"]]},
+  {id:"anuncio-cebiches", concept:true, cat:"Motion", title:"Los Cebiches de la Rumiñahui", file:"video-ad-cebiches",
+   desc:"Anuncio de 15 segundos hecho como concepto, no oficial. Los ingredientes caen, arman el plato y cierran con la marca: desde 1985, con el sabor de Manabí.",
+   spec:[["Formato","Horizontal 16:9"],["Duración","00:15"],["Uso","YouTube · TV · Web"]]},
+  {id:"anuncio-sweet", concept:true, cat:"Motion", title:"Sweet & Coffee", file:"video-ad-sweet", vert:true,
+   desc:"Anuncio de 15 segundos hecho como concepto, no oficial. Empieza con un antojo, muestra el menú como una app y termina con el pedido en camino.",
+   spec:[["Formato","Vertical 9:16"],["Duración","00:15"],["Uso","TikTok · Reels · Shorts"]]},
   {id:"motion-graphic", concept:false, cat:"Motion", title:"Motion Graphic", video:"1136733199", vert:true,
    desc:"Video vertical animado para redes sociales: ritmo, tipografía en movimiento y transiciones pensadas para TikTok, Reels y Shorts.",
    spec:[["Formato","Vertical 9:16"],["Duración","00:48"],["Uso","TikTok · Reels · Shorts"]]},
@@ -1558,20 +1573,21 @@ const ANIM={
   'animacion-personajes':`<span class="ac ac-an">${[1,2,3,4,5,6].map(n=>`<img src="img-items-pose-${n}.webp" alt="">`).join('')}<i class="fl"></i><i class="fps">12 fps</i></span>`
 };
 const mvDev=({p,i},k)=>{ const dur=(p.spec.find(r=>r[0]==='Duración')||[])[1]||''; const v=!!p.vert;
-  return `<button class="mvi mv${k} ${v?'v':'h'}${p.id==='entrevista'?'':' light'}" data-i="${i}" aria-label="Ver video: ${p.title}">
-    <span class="mvd" data-vid="${p.video}"><span class="ph3"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><span class="scr">
-      <span class="fb">${ANIM[p.id]||`<b>${p.title}</b>`}</span>
+  return `<button class="mvi mv${k} ${v?'v':'h'}${p.file?' ad':p.id==='entrevista'?'':' light'}" data-i="${i}" aria-label="Ver video: ${p.title}">
+    <span class="mvd" data-vid="${p.video||''}" data-file="${p.file||''}"><span class="ph3"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><span class="scr">
+      <span class="fb">${p.file?`<img src="${p.file}.jpg" alt="" loading="lazy">`:ANIM[p.id]||`<b>${p.title}</b>`}</span>
       <span class="vf"></span>
       <span class="mvp" aria-hidden="true"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
       <span class="dur" aria-hidden="true">▶ ${dur}</span>
       ${v?`<span class="ui"><span class="sb"><span>9:41</span><span>●●● ▮</span></span><span class="isl"></span><span class="side"><span>♥</span><span>✦</span><span>↗</span></span><span class="cap"><b>@tendetsu</b></span><span class="pg"><i></i></span></span>`:`<span class="ui"><span class="isl"></span><span class="pg"><i></i></span></span>`}
       <span class="gl"></span></span></span></span>
-    <span class="mvc"><b>${p.title}</b><small>${v?'Video vertical':'Video horizontal'} · ${dur}</small><span class="mvcta">▶ Ver video</span></span>
+    <span class="mvc"><b>${p.title}</b><small>${p.file?'Anuncio, concepto':v?'Video vertical':'Video horizontal'} · ${dur}</small><span class="mvcta">▶ Ver video</span></span>
   </button>`; };
 const mvBand=()=>{ const by=id=>MV.find(o=>o.p.id===id); const ord=[by('motion-graphic'),by('animacion-personajes'),by('entrevista')].filter(Boolean);
   return `<div class="mvband rvi" data-cat="Motion">
   <div class="mvt"><div><span class="k">// Motion & video</span><h3 class="x">Ideas en movimiento</h3></div>
-    <p>Un motion graphic vertical, la animación del personaje de Geometría pura y una entrevista editada para redes. Toca cualquier pantalla para verla con sonido.</p></div>
+    <p>Anuncios de 15 segundos, motion graphics, animación de personajes y edición. Toca cualquier pantalla para verla con sonido.</p></div>
+  <div class="mvs">${['anuncio-filo','anuncio-cebiches','anuncio-sweet'].map((x,k)=>mvDev(by(x),k)).join('')}</div>
   <div class="mvs">${ord.map((o,k)=>mvDev(o,k)).join('')}</div></div>`; };
 grid.innerHTML=PROJECTS.map((p,i)=>{
   if(p.cat==='Motion') return i===MV[0].i?mvBand():'';
@@ -1590,13 +1606,16 @@ $$('[data-vthumb]').forEach(async im=>{ try{ const r=await fetch('https://vimeo.
 (function mvVideos(){
   const band=$('.mvband'); if(!band) return;
   const blocked=/claude\.(ai|site|com)|claudeusercontent/.test(location.hostname);
-  if(blocked||reduce) return;
+  if(reduce) return;
   const src=id=>`https://player.vimeo.com/video/${id}?background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1`;
-  new IntersectionObserver(es=>{ const on=es[0].isIntersecting;
-    band.querySelectorAll('.mvd').forEach(d=>{ const vf=d.querySelector('.vf');
-      if(on&&!vf.firstChild){ const f=document.createElement('iframe'); f.allow='autoplay; fullscreen'; f.title='Video'; f.tabIndex=-1; f.src=src(d.dataset.vid); f.onload=()=>setTimeout(()=>{ f.classList.add('on'); d.classList.add('live'); },500); vf.appendChild(f); }
-      else if(!on&&vf.firstChild){ vf.innerHTML=''; d.classList.remove('live'); }
-    }); },{rootMargin:'150px'}).observe(band);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const d=e.target, vf=d.querySelector('.vf');
+    if(d.dataset.file){ let v=vf.firstChild;
+      if(e.isIntersecting){ if(!v){ v=document.createElement('video'); v.muted=v.loop=v.playsInline=true; v.src=d.dataset.file+'.mp4'; v.onplaying=()=>d.classList.add('live'); vf.appendChild(v); } v.play().catch(()=>{}); } else if(v) v.pause(); return; }
+    if(blocked) return;
+    if(e.isIntersecting&&!vf.firstChild){ const f=document.createElement('iframe'); f.allow='autoplay; fullscreen'; f.title='Video'; f.tabIndex=-1; f.src=src(d.dataset.vid); f.onload=()=>setTimeout(()=>{ f.classList.add('on'); d.classList.add('live'); },500); vf.appendChild(f); }
+    else if(!e.isIntersecting&&vf.firstChild){ vf.innerHTML=''; d.classList.remove('live'); }
+  }),{rootMargin:'60px'});
+  band.querySelectorAll('.mvd').forEach(d=>io.observe(d));
 })();
 /* Portada vertical cuando la tarjeta se estira junto a una grande */
 function fitCovers(){ $$('#grid .cv img[data-t]').forEach(im=>{ const cv=im.closest('.cv'); const r=cv.clientHeight/(cv.clientWidth*750/1400||1); const t=r>1.25; const want=t?im.dataset.t:im.dataset.l; if(im.getAttribute('src')!==want) im.setAttribute('src',want); cv.classList.toggle('tall',t); }); }
@@ -1653,7 +1672,8 @@ let cur=-1, lastFocus=null;
 function openProject(i){
   cur=(i+PROJECTS.length)%PROJECTS.length; const p=PROJECTS[cur];
   $('#shIdx').textContent=(cur+1)+' / '+PROJECTS.length;
-  const vid=p.video?`<div class="vids"><div class="vid ${p.vert?'v':'h'}"><iframe src="${V(p.video)}" allow="autoplay; fullscreen; picture-in-picture" title="${p.title}"></iframe></div></div>`:'';
+  const pv=p.file?`<video src="${p.file}.mp4" poster="${p.file}.jpg" controls autoplay loop playsinline aria-label="${p.title}"></video>`:p.video?`<iframe src="${V(p.video)}" allow="autoplay; fullscreen; picture-in-picture" title="${p.title}"></iframe>`:'';
+  const vid=pv?`<div class="vids"><div class="vid ${p.vert?'v':'h'}">${pv}</div></div>`:'';
   const gal=(p.imgs||[]).map((n,k)=>`<img src="${img(n)}" alt="${p.title}, imagen ${k+1}" data-k="${k}" loading="lazy">`).join('');
   const prev=PROJECTS[(cur-1+PROJECTS.length)%PROJECTS.length], next=PROJECTS[(cur+1)%PROJECTS.length];
   body.innerHTML=`
@@ -1664,7 +1684,7 @@ function openProject(i){
     ${SHOW[p.id]?`<div class="case">${showHTML(p)}</div>`:''}
     ${p.vert?vid:''}
     ${gal?`<div class="gal">${gal}</div>`:''}
-    ${!p.vert&&p.video?`<div style="height:12px"></div>`+vid:''}
+    ${!p.vert&&pv?`<div style="height:12px"></div>`+vid:''}
     <div class="sheet-cta"><div><span class="lbl">// ¿Te gusta este resultado?</span><p>Hagamos algo así para tu marca.</p></div><a class="btn" href="#contacto" data-close>Cotizar mi proyecto</a></div>
     <div class="foot"><button class="btn ghost" data-go="${cur-1}">← ${prev.title}</button><button class="btn" data-go="${cur+1}">${next.title} →</button></div>`;
   body.scrollTop=0;
